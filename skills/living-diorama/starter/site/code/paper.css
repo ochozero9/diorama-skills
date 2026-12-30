@@ -1,0 +1,54 @@
+:root {
+  --paper: #d9dcdd;
+  --ink: #2b3033;
+  --quiet: #687276;
+  --beyond: #1a1f22;
+  --shape: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 0.9375rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font: inherit;
+  font-weight: 600;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--shape);
+}
+
+button {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+button:hover {
+  color: var(--ink);
+}
+
+button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}

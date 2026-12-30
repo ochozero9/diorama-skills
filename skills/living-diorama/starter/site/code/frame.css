@@ -1,0 +1,164 @@
+@import "./paper.css";
+
+body {
+  padding: calc(clamp(1rem, 4svh, 2.5rem) + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+main {
+  width: min(76rem, 100%);
+  min-width: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#stage {
+  width: min(100%, max(20rem, calc((100svh - 25rem) * var(--shape))));
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0b1638;
+}
+
+#stage canvas {
+  aspect-ratio: var(--shape);
+  touch-action: none;
+  cursor: grab;
+}
+
+canvas:active {
+  cursor: grabbing;
+}
+
+canvas:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+#note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: #dfe5f5;
+}
+
+#note[hidden] {
+  display: none;
+}
+
+#hand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+
+#hand span {
+  margin-right: 0.5rem;
+  color: var(--quiet);
+}
+
+#hand button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 6px;
+}
+
+#hand button[aria-pressed="true"],
+#hand button[aria-pressed="true"]:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#why {
+  align-self: center;
+  color: var(--quiet);
+}
+
+#controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(9.5rem, 21%), 1fr));
+  gap: 0.4rem 2rem;
+  text-align: left;
+}
+
+label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem;
+}
+
+label input {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1.75rem;
+  accent-color: var(--ink);
+}
+
+output {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+#switches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.75rem;
+  margin: 0.5rem 0 1rem;
+}
+
+#switches button {
+  min-height: 2.75rem;
+}
+
+#switches button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+#result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+}
+
+#readout {
+  font: inherit;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+#copy {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#copy:hover {
+  color: #fff;
+}
+
+#thirds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - 1px), rgb(255 255 255 / 0.4) 33.33%, transparent calc(33.33% + 1px), transparent calc(66.66% - 1px), rgb(255 255 255 / 0.4) 66.66%, transparent calc(66.66% + 1px)),
+    linear-gradient(transparent calc(33.33% - 1px), rgb(255 255 255 / 0.4) 33.33%, transparent calc(33.33% + 1px), transparent calc(66.66% - 1px), rgb(255 255 255 / 0.4) 66.66%, transparent calc(66.66% + 1px));
+}
+
+#thirds[hidden] {
+  display: none;
+}
+
+#warning:not(:empty) {
+  margin-bottom: 0.75rem;
+}

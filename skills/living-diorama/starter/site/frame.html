@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#d9dcdd" />
+    <title>Frame the diorama</title>
+    <link rel="stylesheet" href="./code/frame.css" />
+  </head>
+  <body>
+    <main>
+      <div id="stage">
+        <canvas id="view" tabindex="0" role="img" aria-label="Rough 3D model of the diorama. Drag to move or turn the view. Arrow keys do the same."></canvas>
+        <div id="thirds" hidden></div>
+        <p id="note" role="status">Loading the model…</p>
+      </div>
+      <div id="hand" role="group" aria-label="What dragging does">
+        <span>Drag the picture to</span>
+        <button id="move" aria-pressed="true">Move</button>
+        <button id="turning" aria-pressed="false">Turn</button>
+      </div>
+      <div id="controls">
+        <label>Left / right <input id="side" type="range" min="-10" max="10" step="0.05" /><output></output></label>
+        <label>Down / up <input id="rise" type="range" min="-5" max="5" step="0.05" /><output></output></label>
+        <label>Turn around <input id="turn" type="range" min="-43" max="43" step="0.25" /><output></output></label>
+        <label>Look from above <input id="tilt" type="range" min="2" max="43" step="0.25" /><output></output></label>
+        <label>Distance <input id="distance" type="range" min="14" max="60" step="0.05" /><output></output></label>
+        <label>Lens <input id="lens" type="range" min="14" max="75" step="0.1" /><output></output></label>
+        <label>Lean with the mouse <input id="amount" type="range" min="0" max="3" step="0.05" aria-describedby="why" /><output></output></label>
+        <p id="why">How far the finished scene leans toward the mouse. Move it to see.</p>
+      </div>
+      <div id="switches">
+        <button id="passing" aria-pressed="true">Hide the visitor</button>
+        <button id="lines" aria-pressed="false">Show thirds</button>
+        <button id="reset">Start over</button>
+      </div>
+      <p id="warning" role="status"></p>
+      <div id="result">
+        <code id="readout"></code>
+        <button id="copy">Copy coordinates</button>
+      </div>
+    </main>
+    <script type="module" src="./code/frame.js"></script>
+  </body>
+</html>

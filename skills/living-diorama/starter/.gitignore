@@ -1,0 +1,6 @@
+build
+photos
+online
+__pycache__
+.DS_Store
+/*.html
