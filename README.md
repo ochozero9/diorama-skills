@@ -58,14 +58,16 @@ To check your computer, run `./diorama doctor` in the same place. It says what i
 
 ## How it goes
 
-1. You give a few photos, or describe a place.
+1. You give a few photos, or describe a place, and choose the time of day.
 2. You agree on one word for the feeling, and on what passes by.
 3. You agree on what to keep from the photos, and what not to copy.
 4. The agent builds the place and shows you fast drafts.
 5. You choose the view in the browser and send back one line.
-6. You change what you want while it is still quick.
+6. You give it a title and a sentence, and change what you want while it is still quick.
 7. The agent makes the full pictures.
-8. You get one file that opens with a double click, and a folder for any web host. Nothing goes online unless you say so.
+8. You get one file that opens with a double click. It works without internet.
+9. If you want, you also get a short video for social media: tall, square or wide, with or without sound. You post it yourself.
+10. You choose if it goes online. If not, it stays on your computer. If yes, you choose the web host and sign in yourself. The agent is told never to look for your passwords or keys.
 
 ## Is it any good?
 
@@ -97,6 +99,7 @@ The result depends on your agent and on you. Tell it what looks wrong.
 - The page in Chromium without a window, at the size of a desktop and of a phone. A phone gets a still picture first and loads about 0.5 MB.
 - The page after the graphics memory is lost. It comes back.
 - The single file, opened with the internet turned off.
+- The video: tall from the beach, wide and square from the pond.
 - A draft without a graphics card.
 
 **Not checked:**

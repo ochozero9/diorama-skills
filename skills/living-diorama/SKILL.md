@@ -16,6 +16,7 @@ You build. The person decides what needs their eye. It is their place, their hou
 - If they say "you choose", choose, say it in one sentence, and go on.
 - If nobody can answer now, choose for them, write each choice down, and finish through step 7. Then run the export of step 10, which stays on this computer.
 - Never publish, send or install anything without a clear yes.
+- Accounts, passwords and keys belong to the person. Do not look for them, do not use one that you find on the computer, and never write one in a file, a message or a command.
 - Keep `diorama-notes.md` in the project: decisions, the last camera, the next step. Read it first when you continue.
 
 ## Look at every picture
@@ -41,7 +42,9 @@ Put your draft next to `site/low-tide/still.webp` or `site/still-pond/still.webp
 
 **Ask for** three to ten photos, or a description if they have none, and a short name.
 
-**Run** `./diorama new <name> --hour=<night, dawn, day or evening>`. Choose the hour from the photos. Copy the photos into `scenes/<name>/photos`. That folder is never published.
+**Ask** what time of day it is in their world: night, dawn, day or evening. Suggest the one that the photos show, and say that it may be another one. A day photo can become a night.
+
+**Run** `./diorama new <name> --hour=<night, dawn, day or evening>`. Copy the photos into `scenes/<name>/photos`. That folder is never published.
 
 **Look at** every photo. Write in the notes: the hour, where the light comes from, five colors, the materials, what is near, in the middle and far, and three odd details.
 
@@ -97,7 +100,9 @@ For details, run `./diorama close <name> x,y,z,4` and open `scenes/<name>/build/
 
 **Read** [references/page.md](references/page.md). Make `scenes/<name>/visitor.py`, set its path in `site/<name>/scene.js`, and run `./diorama visitor <name>`. Skip this if there is no visitor.
 
-**Set** in `site/<name>/scene.js`: title, words, description, the resting places of the focus, the light, the sounds.
+**Ask** what it is called, and which short sentence goes under the picture. Offer two titles and two sentences that fit their word from step 2. Their own words win, and are used exactly as they wrote them. No sentence is also a good answer.
+
+**Set** in `site/<name>/scene.js`: their title and sentence, a description, the resting places of the focus, the light, the sounds.
 
 **Run** `./diorama try <name>` (a minute or so), then `./diorama see <name>`.
 
@@ -131,9 +136,29 @@ The page makes simple sounds by itself. Choose them in `scene.js`. You cannot he
 
 ### 10. The finished page
 
-**Run** `./diorama export <name>`. It only writes files on this computer, so it needs no permission. It makes two things. The folder `online` is the finished page: plain files for any web host, no build step. The file `<name>.html` is the same page in one file: a double-click opens it, so they can keep it or send it without a web host. Give them that file.
+**Run** `./diorama export <name>`. It only writes files on this computer, so it needs no permission. It makes two things. The folder `online` is the finished page: plain files for any web host, no build step. The file `<name>.html` is the same page in one file: a double-click opens it, so they can keep it or send it without a web host. Give them that file. The work is finished here, and nothing is online.
 
-**Online** only after a clear yes that names the place. The person makes accounts and enters passwords. Then open the public address and check it.
+### 11. A video, if they want one
+
+**Ask** if they want a short video of it for social media. Offer *tall* for a phone, *square*, *wide*, or no video. Suggest tall and 12 seconds. Ask if it should have the sound of the page.
+
+**Run** `./diorama film <name> --shape=tall --seconds=12`. Add `--silent` for no sound. The focus travels, the visitor passes, and the end fits the start, so it can play in a loop. It needs no other program.
+
+**Look at** the picture that it names, with six moments of the video. If the main thing is cut, choose another part of the scene with `--side`, from 0 for the left to 1 for the right.
+
+**Good:** the first second already shows what the place is.
+
+Give them the file. They post it themselves. You cannot hear the sound, so ask them to listen first.
+
+### 12. Online, or not
+
+**Ask** where it should live, and give the choices the same weight:
+
+1. *Only with them.* They keep the file. This is the choice when they do not answer.
+2. *Sent to someone.* They send the file themselves.
+3. *Online.* Say that anyone with the address can then see it.
+
+**Online** only after a clear yes that names the place. They choose the web host, make the account and sign in themselves. Upload only the folder `online`. Their photos, the notes and the rest of the project stay on this computer. Then open the public address and check it.
 
 ## Before you say it is done
 

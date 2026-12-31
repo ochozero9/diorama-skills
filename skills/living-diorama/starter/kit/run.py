@@ -7,6 +7,7 @@ import time
 import blend
 import doctor
 import export
+import film
 import new
 import see
 import serve
@@ -26,6 +27,8 @@ USAGE = """./diorama doctor             check that this computer has what is nee
 ./diorama see <name>         take pictures of the live page and check it
 ./diorama serve [--phone]    open the pages on this computer
 ./diorama export <name>      copy the finished page to the folder "online"
+./diorama film <name>        a short video of the page for social media. Add --shape=tall, square
+                             or wide, --seconds=12, --side=0 to 1, or --silent
 
 look, try and render take --only=lamps,sky to redo some lights."""
 
@@ -191,7 +194,7 @@ def status(scene, flags):
         print(f"Full pictures were not started. Use ./diorama render {scene.name}")
 
 
-SCENE_WORK = {"look": look, "close": close, "visitor": visitor, "model": model, "try": attempt, "render": render, "render-now": render_now, "status": status, "see": lambda scene, flags: see.see(scene.name)}
+SCENE_WORK = {"look": look, "close": close, "visitor": visitor, "model": model, "try": attempt, "render": render, "render-now": render_now, "status": status, "film": film.film, "see": lambda scene, flags: see.see(scene.name)}
 
 OTHER_WORK = {
     "doctor": lambda name, flags: doctor.main(),

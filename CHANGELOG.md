@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (2026-12-31)
+
+- The guide now asks which time of day you want, and suggests one from your photos.
+- The guide now asks for your title and the sentence under the picture. Your own words are used as you wrote them.
+- New: a short video of your scene for social media, tall, square or wide, with or without sound. You do not have to install anything for it.
+- Going online is now a clear question at the end. Keeping it for yourself is just as good an answer.
+- The guide tells the agent never to look for, use or write down your passwords and keys.
+
 ## 0.2.0 (2026-12-30)
 
 - Any hour now works, not only night. Choose night, dawn, day or evening when you start.

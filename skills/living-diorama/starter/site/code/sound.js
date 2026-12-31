@@ -137,7 +137,7 @@ function createDetails(context, details, gap, homes, dry, wet) {
   };
 }
 
-function buildGraph(context, { voices, details }, plan, homes) {
+export function buildGraph(context, { voices, details }, plan, homes) {
   const { levels } = plan;
   const settle = makeGain(context, 0, makeCeiling(context));
   const master = makeGain(context, 0, settle);

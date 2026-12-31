@@ -1,4 +1,5 @@
 import { light, onLoss } from "./device.js";
+import { heard, homesOf } from "./ears.js";
 import { createEngine } from "./engine.js";
 import { createGaze } from "./gaze.js";
 import { loadLive } from "./load.js";
@@ -11,6 +12,8 @@ import { createVisitor } from "./visitor.js";
 const $ = (id) => document.getElementById(id);
 const canvas = $("view");
 const query = new URLSearchParams(location.search);
+const tools = { see: () => import("./see.js"), film: () => import("./film.js") };
+const tool = isLocal && Object.keys(tools).find((name) => query.has(name));
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const limited = (v, low, high) => Math.min(high, Math.max(low, v));
 const say = (words) => ($("trouble").textContent = words);
@@ -25,14 +28,6 @@ function write(scene) {
 
 function showStill(base, stamp, keep) {
   canvas.style.background = `url("${address(`${base}/still.webp`, stamp)}") ${keep * 100}% 50% / cover no-repeat`;
-}
-
-function homesOf(engine, scene) {
-  const places = Object.entries(scene.homes ?? {}).map(([kind, at]) => {
-    const { x, d } = engine.project(at);
-    return [kind, { x: engine.across(x) * 2 - 1, far: limited((1 - d) / 0.6, 0, 1) }];
-  });
-  return Object.fromEntries(places);
 }
 
 function setupSound(engine, base, scene) {
@@ -115,14 +110,7 @@ function painter(scene, { opening }) {
 
 function hear(visitor, look, engine) {
   if (!sound?.playing) return;
-  const { bodies, running, progress } = visitor;
-  const middle = bodies.length ? bodies.map((b) => engine.across(engine.project(b.at).x)).reduce((a, b) => a + b) / bodies.length : 0.5;
-  sound.update({
-    focus: limited((look.depth - 0.4) / 0.6, 0, 1),
-    focusX: look.across,
-    visitorX: limited(middle * 2 - 1, -1, 1),
-    presence: running ? Math.sin(Math.PI * progress) ** 0.8 : 0,
-  });
+  sound.update(heard(visitor, look, engine));
 }
 
 function run({ engine, scene, traveller, treatment, frameOf, opened }) {
@@ -181,7 +169,7 @@ async function open() {
     if (!engine) throw new Error("This browser cannot draw the live scene, so this is a still picture of it.");
     const all = { engine, canvas, name, scene, traveller, treatment, frameOf: painter(scene, treatment), opened: () => (canvas.style.background = "") };
     if (isLocal) window.diorama = { ...all, sound: () => sound };
-    if (isLocal && query.has("see")) return (await import("./see.js")).see(all);
+    if (tool) return await (await tools[tool]())[tool](all);
     setupSound(engine, base, scene);
     run(all);
   } catch (error) {
@@ -194,5 +182,5 @@ open().catch((error) => {
   console.error(error);
   document.body.classList.add("broken");
   say(error.message.startsWith("This browser") ? error.message : "The live scene did not load. Reload the page to try again.");
-  if (isLocal && query.has("see")) fetch("./done", { method: "POST", body: JSON.stringify({ notes: [], error: error.message }) });
+  if (tool) fetch("./done", { method: "POST", body: JSON.stringify({ notes: [], error: error.message }) });
 });

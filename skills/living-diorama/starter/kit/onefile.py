@@ -33,7 +33,7 @@ class Bundle:
         code = IMPORT.sub(self.bound, path.read_text())
         self.here = before
         code = re.sub(r"import\(`\.\./\$\{name\}/scene\.js`\)", f'units["{self.name}/scene.js"]', code)
-        code = code.replace('import("./see.js")', "null")
+        code = re.sub(r'import\("\./(see|film)\.js"\)', "null", code)
         given = EXPORT.findall(code)
         code = re.sub(r"^export default ", "const theDefault = ", code, flags=re.M)
         code = re.sub(r"^export ", "", code, flags=re.M)

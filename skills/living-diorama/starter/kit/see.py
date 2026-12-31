@@ -62,10 +62,8 @@ def report(name, found, began):
     print("The page works. Look at each picture above." if not found["notes"] else "The page opens. Fix the warnings, then look again.")
 
 
-def see(name):
-    if not (SITE / name / "scene.json").exists():
-        raise SystemExit(f"{name} has no pictures yet. Run ./diorama try {name} first.")
-    found, ready, began = {}, threading.Event(), time.time() - 1
+def visit(name, query, going):
+    found, ready = {}, threading.Event()
 
     def done(notes):
         found.update(notes)
@@ -73,17 +71,25 @@ def see(name):
 
     server = opened(HERE, type("Watching", (Page,), {"done": staticmethod(done)}))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    address = f"http://localhost:{server.server_address[1]}/?scene={name}&see"
+    address = f"http://localhost:{server.server_address[1]}/?scene={name}&{query}"
     program = browser()
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         running = launch(program, address, folder) if program else None
         if not program:
             print(f"No browser was found that can run hidden. Open this address in any browser within {WAIT} seconds: {address}", flush=True)
-        in_time = ready.wait(WAIT)
+        while not ready.wait(1) and going():
+            pass
         close(running)
-    if not in_time:
-        raise SystemExit(f"The page did not finish in {WAIT} seconds. Run ./diorama serve, open the page, and read its console.")
-    report(name, found, began)
+    if not ready.is_set():
+        raise SystemExit(f"The page did nothing new for {WAIT} seconds. Run ./diorama serve, open the page, and read its console.")
+    return found
+
+
+def see(name):
+    if not (SITE / name / "scene.json").exists():
+        raise SystemExit(f"{name} has no pictures yet. Run ./diorama try {name} first.")
+    began = time.time() - 1
+    report(name, visit(name, "see", lambda: time.time() < began + WAIT), began)
 
 
 if __name__ == "__main__":

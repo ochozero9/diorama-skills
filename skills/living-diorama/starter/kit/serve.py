@@ -13,6 +13,7 @@ SITE = HOME / "site"
 FIRST = int(os.environ.get("PORT", 5410))
 HERE = "127.0.0.1"
 MOST = 40_000_000
+ENDINGS = {"film-sheet": ".png", "film-sound": ".wav"}
 
 
 class Page(http.server.SimpleHTTPRequestHandler):
@@ -64,16 +65,17 @@ class Page(http.server.SimpleHTTPRequestHandler):
 
 
 def keep(scene, name, body):
-    if not re.fullmatch(r"[a-z][a-z0-9-]*", scene) or not re.fullmatch(r"still|visitor|focus-\d|lean-left|lean-right", name):
+    if not re.fullmatch(r"[a-z][a-z0-9-]*", scene) or not re.fullmatch(r"still|visitor|focus-\d|lean-left|lean-right|film-\d{4}|film-sheet|film-sound", name):
         return 400, "no"
     if not (HOME / "scenes" / scene / "scene.py").exists():
         return 404, "no"
     if name == "still":
         (SITE / scene / "still.webp").write_bytes(body)
         return 200, "ok"
-    folder = HOME / "scenes" / scene / "build" / "see"
+    kind = "film" if name.startswith("film") else "see"
+    folder = HOME / "scenes" / scene / "build" / kind
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{name}.png").write_bytes(body)
+    (folder / f"{name}{ENDINGS.get(name, '.png' if kind == 'see' else '.jpg')}").write_bytes(body)
     return 200, "ok"
 
 

@@ -6,7 +6,7 @@ import onefile
 from blend import HOME
 
 SITE, OUT = HOME / "site", HOME / "online"
-NOT_ONLINE = shutil.ignore_patterns("frame*", "hands.js", "view.js", "see.js", "model.*", ".*")
+NOT_ONLINE = shutil.ignore_patterns("frame*", "hands.js", "view.js", "see.js", "film.js", "model.*", ".*")
 
 
 def dressed(meta, name):
