@@ -75,6 +75,7 @@ async function draw({ engine, canvas, name, frameOf }, score) {
   const kept = Array.from({ length: SHEET }, (_, i) => Math.round(i * every));
   for (const [i, { time, look, visitor }] of score.entries()) {
     engine.render({ ...frameOf(time, look, visitor), reveal: 1, window: 0 });
+    if (engine.gl.isContextLost()) throw new Error("The graphics memory was lost. Try again, or make the video shorter.");
     const picture = blobOf(canvas, "image/jpeg", 0.96);
     if (kept.includes(i)) pen.drawImage(canvas, (kept.indexOf(i) * sheet.width) / SHEET, 0, sheet.width / SHEET, sheet.height);
     await post(`./save?scene=${name}&name=film-${String(i + 1).padStart(4, "0")}`, await picture);

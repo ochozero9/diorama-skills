@@ -108,6 +108,6 @@ Bulbs are live too. A lens turns a tiny bright bulb into a crisp round disc. If 
 - `render` works in the background and answers at once. Many agents end a command that takes minutes. If the graphics card gives up, it tries again, three times in all, and only for what is missing.
 - `see` uses a browser without a window. The page itself hands its pictures to the server on this computer. No extra package is needed, and the server accepts pictures from this computer only, while `see`, `film` or `serve` runs.
 - `film` uses the same hidden browser. It draws one picture for each moment, so a slow computer gives the same smooth video as a fast one. The sound is also made without playing it. It starts 8 seconds early and that part is cut off, because the sounds need time to swell. Blender joins pictures and sound, so nobody has to install a video program.
-- The video begins and ends just as soft, and the lean of the view makes one full round. That is why it can play in a loop.
+- The video begins and ends soft, and the visitor is in the middle of it. If the graphics memory is lost while it draws, the command stops, because all later pictures would be black.
 - A new scene is last in the list until it is packed. An empty scene would open with an error. After that, the scene you packed last opens first.
 - Settings: `BLENDER` for the place of Blender, `DIORAMA_BROWSER` for the browser that `see` uses, `DIORAMA_DEVICE=CPU` to render without a graphics card.

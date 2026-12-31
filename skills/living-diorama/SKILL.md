@@ -14,7 +14,7 @@ You build. The person decides what needs their eye. It is their place, their hou
 - They may not write code. Speak about the place, the light and the picture. Leave out file names and commands.
 - One step at a time. Show a picture, then ask one question about what they see, with your own suggestion in it.
 - If they say "you choose", choose, say it in one sentence, and go on.
-- If nobody can answer now, choose for them, write each choice down, and finish through step 7. Then run the export of step 10, which stays on this computer.
+- If nobody can answer now, choose for them, write each choice down, and finish through step 7. Then run the export of step 10, which stays on this computer. Note that steps 11 and 12 are still to ask.
 - Never publish, send or install anything without a clear yes.
 - Accounts, passwords and keys belong to the person. Do not look for them, do not use one that you find on the computer, and never write one in a file, a message or a command.
 - Keep `diorama-notes.md` in the project: decisions, the last camera, the next step. Read it first when you continue.
@@ -136,15 +136,15 @@ The page makes simple sounds by itself. Choose them in `scene.js`. You cannot he
 
 ### 10. The finished page
 
-**Run** `./diorama export <name>`. It only writes files on this computer, so it needs no permission. It makes two things. The folder `online` is the finished page: plain files for any web host, no build step. The file `<name>.html` is the same page in one file: a double-click opens it, so they can keep it or send it without a web host. Give them that file. The work is finished here, and nothing is online.
+**Run** `./diorama export <name>`. It only writes files on this computer, so it needs no permission. It makes two things. The folder `online` is the finished page: plain files for any web host, no build step. The file `<name>.html` is the same page in one file: a double-click opens it, so they can keep it or send it without a web host. Give them that file. Nothing is online. Go on to step 11.
 
 ### 11. A video, if they want one
 
 **Ask** if they want a short video of it for social media. Offer *tall* for a phone, *square*, *wide*, or no video. Suggest tall and 12 seconds. Ask if it should have the sound of the page.
 
-**Run** `./diorama film <name> --shape=tall --seconds=12`. Add `--silent` for no sound. The focus travels, the visitor passes, and the end fits the start, so it can play in a loop. It needs no other program.
+**Run** `./diorama film <name> --shape=tall --seconds=12`. Add `--silent` for no sound. The focus travels and the visitor passes. It needs no other program.
 
-**Look at** the picture that it names, with six moments of the video. If the main thing is cut, choose another part of the scene with `--side`, from 0 for the left to 1 for the right.
+**Look at** the picture that it names, with six moments of the video. If the main thing is cut in a tall or square video, choose another part of the scene with `--side`, from 0 for the left to 1 for the right.
 
 **Good:** the first second already shows what the place is.
 
@@ -158,7 +158,7 @@ Give them the file. They post it themselves. You cannot hear the sound, so ask t
 2. *Sent to someone.* They send the file themselves.
 3. *Online.* Say that anyone with the address can then see it.
 
-**Online** only after a clear yes that names the place. They choose the web host, make the account and sign in themselves. Upload only the folder `online`. Their photos, the notes and the rest of the project stay on this computer. Then open the public address and check it.
+**Online** only after a clear yes that names the place. They choose the web host and make the account. They upload the folder `online` themselves, or they sign in for you now and say that you may upload it. Never use a sign-in that was already on the computer. Upload only that folder. Their photos, the notes and the rest of the project stay on this computer. Then open the public address and check it.
 
 ## Before you say it is done
 
