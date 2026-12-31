@@ -19,6 +19,7 @@ studio = Studio(HERE)
 HOUR, SUN_SIDE = "day", "left"
 CAMERA = {"at": (6.6, -20.0, 4.4), "to": (-0.4, 1.0, 1.75), "hfov": 36.0, "movement": 0.9, "shape": 1.6}
 SEA = -0.62
+TOWER = (-41.0, 84.0)
 HUTS = ((-6.2, 1.2, 0.08, "blue"), (-3.3, 0.9, -0.03, "butter"), (-0.35, 1.05, 0.05, "coral"), (2.7, 0.8, -0.07, "mint"))
 
 studio.detail = {"sand": 30000, "sea": 4000, "marram": 40, "foam": 4000, "headland": 4000, "pebble": 60}
@@ -83,17 +84,30 @@ def build_shore():
             grid_mesh(f"{name}{k}", xs, ys, z, M[name])
 
 
-def build_far():
-    xs, ys = np.meshgrid(np.linspace(-95, -24, 260), np.linspace(74, 104, 40))
+def bare_hill(xs, ys):
     rise = smooth(-26, -52, xs) * np.sin(np.clip((ys - 74) / 30, 0, 1) * math.pi) ** 0.5
-    grid_mesh("headland", xs, ys, SEA - 0.5 + rise * (2.4 + 9 * fbm(xs, ys * 0.3, 71, 0.06, 4)), M["land"])
+    return SEA - 0.5 + rise * (2.4 + 9 * fbm(xs, ys * 0.3, 71, 0.06, 4))
+
+
+def hill_height(xs, ys):
+    x, y = TOWER
+    level = bare_hill(np.array([x]), np.array([y]))[0]
+    flat = smooth(8.5, 2.6, np.hypot(xs - x, ys - y))
+    return bare_hill(xs, ys) * (1 - flat) + level * flat
+
+
+def build_far():
+    xs, ys = np.meshgrid(np.linspace(-95, -24, 260), np.linspace(74, 104, 90))
+    grid_mesh("headland", xs, ys, hill_height(xs, ys), M["land"])
     tower = Geo()
-    x, y, z = -41.0, 84.0, 3.0
+    x, y = TOWER
+    z = hill_height(np.array([x]), np.array([y]))[0] + 0.25
+    parts.lathe(tower, (x, y, z), [(2.0, -1.8), (1.75, -0.1), (1.6, 0.02)], 3)
     for k in range(4):
         a, b = 1.15 - k * 0.13, 1.15 - (k + 1) * 0.13
         parts.lathe(tower, (x, y, z + k * 1.5), [(a, 0), (b, 1.5)], k % 2)
     parts.lathe(tower, (x, y, z + 6.0), [(0.95, 0), (0.95, 0.15), (0.5, 0.16), (0.5, 0.95), (0.7, 1.0), (0.05, 1.6)], 2)
-    tower.obj("tower", [M["white"], M["coral"], M["navy"]])
+    tower.obj("tower", [M["white"], M["coral"], M["navy"], M["stone"]])
     sail = Geo()
     for x, y, size in ((-9.5, 58, 0.8), (-20, 120, 1.1)):
         sail.add([(x, y, SEA + 0.7), (x, y, SEA + 5.2 * size), (x + 2.4 * size, y, SEA + 0.8)], [(0, 1, 2)], 0)
