@@ -11,6 +11,7 @@
 - Phones show a still picture at once and load a smaller set. If the phone runs out of graphics memory, the scene comes back.
 - New check command that says what your computer is missing and what to do.
 - New command that takes pictures of the finished page and names what is wrong with them.
+- The introduction shows both examples in motion.
 - When you export, you also get the whole page in one file. A double-click opens it, and it needs no internet.
 - When the view leans, faint double edges no longer appear beside roofs, ropes and posts.
 - Windows and doors sit cleanly on any wall.

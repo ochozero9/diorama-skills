@@ -2,11 +2,21 @@
 
 Turn your own photos and idea into a small living world on a web page. Your coding agent builds it. You choose the place, the hour, the feeling and the view.
 
-![The two examples: a house on a pond at night, and beach huts on a sunny morning](example.jpg)
+![A small wooden house on a pond at night. The focus moves from the house to the water lilies and the hills while a rowing boat passes.](examples/still-pond.webp)
 
 It is one picture with depth. The place you point at becomes sharp, and the rest goes soft. The light changes slowly. Now and then something passes by, if you want that. Sound is optional.
 
-The pictures above are the two examples in this folder. Yours should not look like them.
+## The two examples
+
+Both come with this folder, finished and ready to open. The moving pictures are recordings of the real pages.
+
+**Still Pond** is the one above. Night, a warm house, and a boat now and then.
+
+**Low Tide** is a sunny morning at the beach, with a small ice cream van that rolls past.
+
+![Four painted beach huts on a sunny morning. The focus moves from the huts to a lighthouse and then to the grass in front while an ice cream van rolls past.](examples/low-tide.webp)
+
+To open them yourself, see [Use](#use). Yours should not look like them.
 
 ## What you need
 
@@ -61,7 +71,7 @@ To check your computer, run `./diorama doctor` in the same place. It says what i
 
 These two came from test runs. Each time a new agent got only the five skills, three test pictures and one short request. Nobody helped. Each was done in under ten minutes on a very fast Mac.
 
-![Two test runs: laundry on a roof with a toy duck, and a red hut in the snow](trials.jpg)
+![Two test runs: laundry on a roof with a toy duck, and a red hut in the snow](examples/trials.jpg)
 
 - **Left:** a strong agent, second run. The toy duck that steals a sock was its own idea.
 - **Right:** a small, fast agent, third run. The first two huts were plainer, and the guide was improved after each one.
